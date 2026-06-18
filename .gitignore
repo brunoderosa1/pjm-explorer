@@ -8,6 +8,7 @@ venv/
 
 # SQLite database (generated locally by seed.py — do not commit)
 backend/database.db
+backend/.pydeps
 
 # Node
 frontend/node_modules/
