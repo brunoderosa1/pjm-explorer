@@ -1,16 +1,30 @@
 import React from 'react';
+import BookmarkButton from './BookmarkButton';
 
-// TODO: implement ProjectDetail
-//
-// Props:
-//   - project: the selected project object (or null if none selected)
-//
-// This component should:
-//   - Display all fields of the project: name, state, fuel_type, capacity_mw,
-//     status, developer, bookmarked
-//   - Render nothing (or a placeholder) when project is null
-//   - Include the BookmarkButton component
+export default function ProjectDetail({ project, onBookmarkToggle }) {
+  if (!project) {
+    return <p>Select a project to view details</p>;
+  }
 
-export default function ProjectDetail({ project }) {
-  return null;
+  return (
+    <div>
+      <h2>{project.name}</h2>
+      <dl>
+        <dt>State</dt>
+        <dd>{project.state}</dd>
+        <dt>Fuel Type</dt>
+        <dd>{project.fuel_type}</dd>
+        <dt>Capacity (MW)</dt>
+        <dd>{project.capacity_mw}</dd>
+        <dt>Status</dt>
+        <dd>{project.status}</dd>
+        <dt>Developer</dt>
+        <dd>{project.developer}</dd>
+        <dt>Bookmarked</dt>
+        <dd>
+          <BookmarkButton project={project} onToggle={onBookmarkToggle} />
+        </dd>
+      </dl>
+    </div>
+  );
 }
